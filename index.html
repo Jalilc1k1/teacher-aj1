@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0A1016">
 <meta name="format-detection" content="telephone=no">
 <title>Teacher AJ</title>
-<script src="https://telegram.org/js/telegram-web-app.js?v=5"></script>
+<script src="https://telegram.org/js/telegram-web-app.js?v=6"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -212,21 +212,142 @@ label{display:block;margin:14px 0 6px;color:var(--tx2);font-size:13px;font-weigh
   .cal i{display:block;width:13px;height:13px;border-radius:3px;background:var(--line)}
 #fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:60}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== v6: новые темы ===== */
+[data-theme=minimal]{--bg:#FFFFFF;--bgimg:none;--surface:#F6F7F9;--surface2:rgba(255,255,255,.92);--line:rgba(0,0,0,.08);--hl:rgba(255,255,255,1);--tx:#111418;--tx2:#5E6670;--tx3:#9AA1A9;--acc:#111418;--acc2:#3A3F45;--accTx:#fff;--shadow:0 6px 18px rgba(0,0,0,.06)}
+[data-theme=amoled]{--bg:#000000;--bgimg:none;--surface:rgba(255,255,255,.06);--surface2:rgba(10,10,10,.9);--line:rgba(255,255,255,.1);--hl:rgba(255,255,255,.08);--tx:#F2F2F2;--tx2:#8E8E8E;--tx3:#5A5A5A;--acc:#3E8BFF;--acc2:#6AA8FF;--accTx:#fff}
+[data-theme=ocean]{--bg:#04121F;--bgimg:radial-gradient(60% 40% at 0% 0%,rgba(46,196,182,.22),transparent 70%),radial-gradient(55% 45% at 100% 20%,rgba(11,79,108,.45),transparent 70%),radial-gradient(60% 45% at 30% 100%,rgba(0,150,199,.2),transparent 70%);
+  --surface:rgba(255,255,255,.055);--surface2:rgba(6,28,44,.84);--line:rgba(46,196,182,.16);--hl:rgba(255,255,255,.12);--tx:#E6F6F8;--tx2:#8FB3BF;--tx3:#58808C;--acc:#2EC4B6;--acc2:#5FD8CC;--accTx:#04121F}
+[data-theme=forest]{--bg:#0B140E;--bgimg:radial-gradient(60% 40% at 0% 0%,rgba(127,176,105,.22),transparent 70%),radial-gradient(55% 40% at 100% 15%,rgba(30,77,43,.5),transparent 70%),radial-gradient(60% 45% at 30% 100%,rgba(200,170,90,.12),transparent 70%);
+  --surface:rgba(255,255,255,.05);--surface2:rgba(14,28,18,.86);--line:rgba(127,176,105,.16);--hl:rgba(255,255,255,.1);--tx:#EAF3E6;--tx2:#9BB092;--tx3:#62765A;--acc:#7FB069;--acc2:#A3CC8F;--accTx:#0B140E}
+[data-theme=winter]{--bg:#0B1424;--bgimg:radial-gradient(1.5px 1.5px at 15% 20%,#fff,transparent),radial-gradient(1px 1px at 60% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 40%,#e6f3ff,transparent),radial-gradient(60% 40% at 0% 0%,rgba(120,180,255,.25),transparent 70%),radial-gradient(60% 45% at 100% 100%,rgba(221,239,255,.14),transparent 70%);
+  --surface:rgba(255,255,255,.06);--surface2:rgba(14,26,46,.86);--line:rgba(190,220,255,.16);--hl:rgba(255,255,255,.14);--tx:#EEF6FF;--tx2:#9DB2CC;--tx3:#63799A;--acc:#7FC8FF;--acc2:#B5E0FF;--accTx:#0B1424;--gold:#FFD76B}
+[data-theme=spring]{--bg:#F3FBF4;--bgimg:radial-gradient(60% 40% at 0% 0%,rgba(168,230,163,.45),transparent 70%),radial-gradient(55% 40% at 100% 20%,rgba(244,154,184,.3),transparent 70%),radial-gradient(60% 45% at 30% 100%,rgba(255,225,120,.22),transparent 70%);
+  --surface:rgba(255,255,255,.8);--surface2:rgba(255,255,255,.85);--line:rgba(40,110,60,.12);--hl:rgba(255,255,255,.95);--tx:#1E3324;--tx2:#5E7A64;--tx3:#9DB3A2;--acc:#2FA35A;--acc2:#4DBE74;--accTx:#fff;--shadow:0 8px 24px rgba(40,110,60,.10)}
+[data-theme=summer]{--bg:#FFF8EC;--bgimg:radial-gradient(60% 40% at 0% 0%,rgba(255,209,102,.45),transparent 70%),radial-gradient(55% 40% at 100% 20%,rgba(255,140,66,.25),transparent 70%),radial-gradient(60% 45% at 30% 100%,rgba(46,196,182,.18),transparent 70%);
+  --surface:rgba(255,255,255,.8);--surface2:rgba(255,253,248,.86);--line:rgba(160,90,20,.12);--hl:rgba(255,255,255,.95);--tx:#3A2610;--tx2:#8A6B48;--tx3:#C2A685;--acc:#F07B1F;--acc2:#F79A4C;--accTx:#fff;--shadow:0 8px 24px rgba(160,90,20,.10)}
+[data-theme=autumn]{--bg:#1A0F08;--bgimg:radial-gradient(60% 40% at 0% 0%,rgba(233,162,59,.24),transparent 70%),radial-gradient(55% 40% at 100% 15%,rgba(140,59,18,.45),transparent 70%),radial-gradient(60% 45% at 30% 100%,rgba(190,80,40,.2),transparent 70%);
+  --surface:rgba(255,255,255,.05);--surface2:rgba(36,20,10,.86);--line:rgba(233,162,59,.16);--hl:rgba(255,255,255,.1);--tx:#FBEFE4;--tx2:#C3A38A;--tx3:#86664F;--acc:#E9A23B;--acc2:#F2BF6A;--accTx:#1A0F08}
+/* ===== рамки ивентов ===== */
+.ava.f-season{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #E9B949,0 0 0 7px #FFF3C4,0 0 16px rgba(233,185,73,.7)}
+.ava.f-firework{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #FF5D8F,0 0 0 7px #FFD166,0 0 16px rgba(255,93,143,.6)}
+.ava.f-target{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #3E8BFF,0 0 0 8px #fff}
+.ava.f-film{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #F2545B,0 0 0 7px #111}
+.ava.f-heart{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #E0558A,0 0 14px rgba(224,85,138,.6)}
+.ava.f-tulip{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #F49AB8,0 0 0 7px #2FBF71}
+.ava.f-moon{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #2FBF71,0 0 0 7px #E9B949}
+.ava.f-navruz{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #7FD858,0 0 0 7px #FFD166,0 0 14px rgba(127,216,88,.6)}
+.ava.f-rocket{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #7B6CFF,0 0 16px rgba(123,108,255,.7)}
+.ava.f-book{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #A77BFF,0 0 0 7px #E9B949}
+.ava.f-nature{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #2FBF71,0 0 12px rgba(47,191,113,.6)}
+.ava.f-star{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #FFE14D,0 0 16px rgba(255,225,77,.7)}
+.ava.f-sun{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #F5A524,0 0 0 7px #FFE14D,0 0 18px rgba(245,165,36,.7)}
+.ava.f-medal{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #3E8BFF,0 0 0 7px #E9B949}
+.ava.f-plane{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #00B8D9,0 0 0 7px #fff}
+.ava.f-pixel{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #2BFFA0,0 0 14px rgba(43,255,160,.7)}
+.ava.f-flag{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #0099B5,0 0 0 6px #fff,0 0 0 8px #1EB53A}
+.ava.f-leaf{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #E07A2F,0 0 0 7px #E9A23B}
+.ava.f-apple{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #F2545B,0 0 0 7px #2FBF71}
+.ava.f-ink{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #1D2F55,0 0 0 7px #00B8D9}
+.ava.f-pumpkin{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #FF7A2F,0 0 0 7px #2b1a0e,0 0 14px rgba(255,122,47,.6)}
+.ava.f-diamond{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #9BE7FF,0 0 0 7px #fff,0 0 18px rgba(155,231,255,.8)}
+.ava.f-crystal{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #B5E0FF,0 0 0 7px #7FC8FF,0 0 14px rgba(181,224,255,.7)}
+.ava.f-aurora{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #2BFFA0,0 0 0 7px #7B6CFF,0 0 18px rgba(43,255,160,.6)}
+/* ===== эффекты ивентов ===== */
+#efx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#efx i{position:absolute;top:-24px;display:block;animation:efall linear infinite;transform:scale(var(--s));will-change:transform}
+@keyframes efall{to{transform:translate3d(30px,108vh,0) rotate(300deg) scale(var(--s))}}
+.fx-snow{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 5px rgba(255,255,255,.7)}
+[data-theme=light] .fx-snow,[data-theme=minimal] .fx-snow,[data-theme=sakura] .fx-snow,[data-theme=spring] .fx-snow,[data-theme=summer] .fx-snow{background:#BFE6FF;box-shadow:0 0 4px #7FC8FF}
+.fx-petals{width:12px;height:8px;border-radius:12px 0;background:#F49AB8;opacity:.85}
+.fx-leaves{width:13px;height:9px;border-radius:0 12px;background:#E07A2F;opacity:.85}
+.fx-leaves:nth-child(3n){background:#E9A23B}.fx-petals:nth-child(3n){background:#fff}
+.fx-hearts{width:10px;height:10px;background:#E0558A;transform:rotate(45deg);border-radius:2px 50% 50% 50%;opacity:.8}
+.fx-confetti{width:7px;height:11px;background:var(--acc)}.fx-confetti:nth-child(2n){background:var(--gold)}.fx-confetti:nth-child(3n){background:var(--ok)}
+.fx-stars{width:4px;height:4px;border-radius:50%;background:#FFE9A6;box-shadow:0 0 8px #FFE9A6;animation-name:etwinkle!important;top:auto!important}
+.fx-stars:nth-child(odd){top:12%!important}.fx-stars:nth-child(even){top:34%!important}.fx-stars:nth-child(3n){top:22%!important}
+@keyframes etwinkle{50%{opacity:.15}}
+.fx-bats{width:14px;height:6px;border-radius:50% 50% 0 0;background:#2b1a0e;box-shadow:0 0 0 1px rgba(255,122,47,.5)}
+@media (prefers-reduced-motion:reduce){#efx{display:none}}
+/* ===== ивенты, сезон ===== */
+.evcard{border-color:color-mix(in srgb,var(--ec) 45%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--ec) 20%,transparent),transparent 70%),var(--surface)}
+.evhead{display:flex;gap:14px;align-items:center;margin:0 0 12px;padding:18px;border-radius:24px;color:#fff;background:linear-gradient(135deg,var(--ec),color-mix(in srgb,var(--ec) 45%,#000))}
+.seasongrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 14px}
+.sstep{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:14px;background:var(--surface);border:1px solid var(--line);position:relative;font-size:12px;color:var(--tx)}
+.sstep.can{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--surface));animation:glow 1.6s infinite}
+.sstep.got{opacity:.65}.sstep.lock{opacity:.4}.sstep>i{position:absolute;top:4px;right:4px}
+@keyframes glow{50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}}
+.pulse{animation:pulse 1.4s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+/* ===== упражнения ===== */
+.chip.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--surface))}
+.chip.okk{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--surface))}
+.chip.badd{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--surface));text-decoration:line-through}
+.qimg{display:block;max-width:100%;max-height:220px;border-radius:16px;margin:10px auto 0;object-fit:contain}
+/* ===== Wordle ===== */
+.wgrid{display:grid;gap:6px;justify-content:center;margin:14px 0}
+.wrow{display:grid;grid-template-columns:repeat(5,52px);gap:6px}
+.wcell{height:52px;border-radius:10px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;text-transform:uppercase}
+.wcell.wf{border-color:var(--tx3)}.wcell.wg,.kb.wg{background:#2FBF71;border-color:#2FBF71;color:#fff}.wcell.wy,.kb.wy{background:#E9B949;border-color:#E9B949;color:#fff}.wcell.wb,.kb.wb{background:var(--tx3);border-color:var(--tx3);color:#fff}
+.kbd{margin-top:6px}.kbrow{display:flex;gap:5px;justify-content:center;margin-top:6px}
+.kb{flex:1;max-width:36px;height:46px;border-radius:9px;background:var(--surface);border:1px solid var(--line);font-weight:800;text-transform:uppercase;color:var(--tx)}.kb.wide{max-width:56px;flex:1.5}
+/* ===== Найди слова / Memory / Bee ===== */
+.wsgrid{display:grid;gap:4px;margin:12px 0}
+.wsc{aspect-ratio:1;border-radius:9px;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:18px;text-transform:uppercase;color:var(--tx)}
+.wsc.s{background:var(--acc);color:#fff}.wsc.f{background:color-mix(in srgb,var(--ok) 30%,var(--surface));border-color:var(--ok)}
+.memgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.memc{height:84px;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;color:#fff;font-weight:800;font-size:15px;padding:6px;transition:transform .2s}
+.memc.op{background:var(--surface);color:var(--tx);border:1px solid var(--acc)}.memc.ok{background:color-mix(in srgb,var(--ok) 25%,var(--surface));color:var(--tx);border:1px solid var(--ok)}
+.beein{text-align:center;font-size:28px;font-weight:800;letter-spacing:3px;min-height:40px;margin:6px 0}
+.hive{position:relative;width:228px;height:230px;margin:6px auto 14px}
+.hex{position:absolute;width:70px;height:62px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:var(--surface2);border:0;font-size:24px;font-weight:800;text-transform:uppercase;color:var(--tx);left:79px;top:84px;box-shadow:inset 0 0 0 2px var(--line)}
+.hex.ctr{background:var(--gold);color:#fff}
+.hex:nth-child(2){top:18px}.hex:nth-child(3){left:136px;top:51px}.hex:nth-child(4){left:136px;top:117px}.hex:nth-child(5){top:150px}.hex:nth-child(6){left:22px;top:117px}.hex:nth-child(7){left:22px;top:51px}
+/* ===== симулятор, викторина, журнал ===== */
+.simchat{display:flex;flex-direction:column;gap:8px}
+.sbub{max-width:86%;padding:10px 13px;border-radius:18px 18px 18px 6px;background:var(--surface);border:1px solid var(--line);font-size:15.5px;line-height:1.4}
+.sbub.me{align-self:flex-end;background:var(--acc);color:#fff;border-color:transparent;border-radius:18px 18px 6px 18px}.sbub .nm{font-size:12px;font-weight:800;color:var(--acc);margin-bottom:2px}
+.sbub.me .small{color:rgba(255,255,255,.85)}
+.qopt{min-height:84px;border-radius:18px;background:var(--qc);color:#fff;border:0;padding:12px;display:flex;flex-direction:column;justify-content:center;text-align:left;font-size:16px}
+.qopt.dim{opacity:.35}.qopt.okk{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ok)}.qopt.sel{box-shadow:0 0 0 4px var(--tx)}
+.qrbox{display:flex;justify-content:center;margin:12px auto}.qrbox svg{background:#fff;border-radius:16px;padding:6px;max-width:100%;height:auto}
+.gbook{border-collapse:collapse;font-size:13px;min-width:100%}.gbook th,.gbook td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}.gbook th:first-child,.gbook td:first-child{text-align:left;position:sticky;left:0;background:var(--surface2)}
+.gcell{display:inline-block;min-width:42px;padding:3px 6px;border-radius:8px;font-weight:700}
+.cheat{padding:14px 16px}
+/* ===== профиль, чат ===== */
+.ucover{height:110px;border-radius:0 0 26px 26px;margin:-10px 0 0}
+.sheet .ucover{border-radius:20px;margin:0}
+.covers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}.cov{height:44px;border-radius:12px;border:2px solid transparent;color:var(--tx2)}.cov.on{border-color:var(--tx)}
+.reacts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;clear:both}.rc{font-size:12.5px;padding:2px 7px;border-radius:10px;background:rgba(127,127,127,.18);color:inherit}.rc.me{background:color-mix(in srgb,var(--acc) 30%,transparent);outline:1px solid var(--acc)}
+.reactpick{display:flex;justify-content:space-between;gap:6px;margin:4px 0}.reactpick button{font-size:30px;width:52px;height:52px;border-radius:16px;background:var(--surface)}
+.rq{font-size:12.5px;padding:4px 8px;border-left:3px solid var(--acc);background:rgba(127,127,127,.12);border-radius:6px;margin:2px 0 4px;opacity:.9}
+.msg.me .rq{border-left-color:#fff}
+.replybar{display:flex;align-items:center;gap:8px;width:100%;padding:4px 6px 6px}
+.chatbar.cb2{flex-direction:column;align-items:stretch;gap:4px}
+.vplay{display:inline-flex;align-items:center;gap:6px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(127,127,127,.18);color:inherit;margin:2px 0}
+.iconbtn.rec,.btn.rec{background:var(--bad)!important;color:#fff!important;animation:pulse 1s infinite}
+/* ===== знакомство ===== */
+.onb{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;animation:fade .25s}
+.onbc{width:100%;max-width:520px;margin:0 10px calc(16px + env(safe-area-inset-bottom));padding:26px 20px 20px;border-radius:30px;animation:up .3s cubic-bezier(.2,.9,.3,1)}
 </style>
 </head>
 <body>
 <div id="app"><div class="center" style="height:100%"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#3E8BFF" stroke-width="1.6" stroke-linecap="round" class="spin"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><b style="font-size:18px">Teacher AJ</b></div></div>
-<script src="config.js?v=5"></script>
-<script src="icons.js?v=5"></script>
-<script src="i18n.js?v=5"></script>
-<script src="api.js?v=5"></script>
-<script src="core.js?v=5"></script>
-<script src="learn.js?v=5"></script>
-<script src="progress.js?v=5"></script>
-<script src="games.js?v=5"></script>
-<script src="practice.js?v=5"></script>
-<script src="social.js?v=5"></script>
-<script src="teacher.js?v=5"></script>
+<script src="config.js?v=6"></script>
+<script src="icons.js?v=6"></script>
+<script src="i18n.js?v=6"></script>
+<script src="api.js?v=6"></script>
+<script src="core.js?v=6"></script>
+<script src="learn.js?v=6"></script>
+<script src="progress.js?v=6"></script>
+<script src="games.js?v=6"></script>
+<script src="practice.js?v=6"></script>
+<script src="social.js?v=6"></script>
+<script src="teacher.js?v=6"></script>
+<script src="en.js?v=6"></script>
+<script src="events.js?v=6"></script>
+<script src="study.js?v=6"></script>
+<script src="games2.js?v=6"></script>
+<script src="social2.js?v=6"></script>
+<script src="teacher2.js?v=6"></script>
 <script>boot();</script>
 </body>
 </html>

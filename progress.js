@@ -19,8 +19,11 @@ async function drawExtras2() {
   // ближайшее занятие группы и время занятий
   const nc = nextClass(); if (nc) h += `<div class="card row"><div class="ibox" style="--c:#00B8D9">${I('calendar', 20)}</div><div class="grow"><b>${t('Следующее занятие')}</b><div class="small">${esc(u.group.name)} · ${nc}</div></div></div>`;
   const st = studyBanner(); if (st) h += st;
-  h += `<div id="xq"></div><div id="xm"></div><div id="xh"></div><div id="xc"></div>`;
-  el.innerHTML = h;
+  h += goalCard();
+  if (u.role !== 'teacher') h += `<div class="tiles" style="margin-top:0"><button class="tile press" onclick="quick5()"><div class="ibox" style="--c:var(--ok)">${I('timer', 22)}</div><div><b>${t('У меня 5 минут')}</b><div class="small">${t('Быстрая тренировка')}</div></div></button><button class="tile press" onclick="wordsHub()"><div class="ibox" style="--c:#A77BFF">${I('brain', 22)}</div><div><b>${t('Повторение слов')}</b><div class="small">${u.words_due ? t('{n} к повторению сегодня', { n: u.words_due }) : t('Умные карточки')}</div></div></button><button class="tile press" onclick="openSeason()"><div class="ibox" style="--c:var(--gold)">${I('route', 22)}</div><div><b>${t('Путь наград')}</b><div class="small">${t('30 ступеней за месяц')}</div></div></button><button class="tile press" onclick="podcast()"><div class="ibox" style="--c:#00B8D9">${I('radio', 22)}</div><div><b>${t('Подкаст')}</b><div class="small">${t('Слушать слова в дороге')}</div></div></button></div>`;
+  if (u.dm_unread > 0) h += `<div class="card accent row press" onclick="dmView()"><div class="ibox" style="--c:#fff;background:rgba(255,255,255,.18)">${I('mail', 20)}</div><div class="grow"><b>${t('Новое сообщение от учителя')}</b></div>${I('right', 18)}</div>`;
+  h += `<div id="xboss"></div><div id="xq"></div><div id="xm"></div><div id="xh"></div><div id="xc"></div>`;
+  el.innerHTML = h; drawBoss($('#xboss')); setTimeout(maybeWeekSummary, 1200);
   if (u.mistakes_due > 0) $('#xm').innerHTML = `<div class="card row press" onclick="reviewMistakes()"><div class="ibox" style="--c:var(--bad)">${I('repeat', 20)}</div><div class="grow"><b>${t('Мои ошибки')}</b><div class="small">${t('{n} к повторению сегодня', { n: u.mistakes_due })}</div></div>${I('right', 18)}</div>`;
   try {
     const [q, hw, ts, cl] = await Promise.all([U('quests_get'), U('homework_list'), U('tests_list'), U('custom_list')]);
@@ -104,6 +107,7 @@ async function reviewMistakes() {
 function openHomework(id) {
   const h = S.hw.find(x => x.id === id); if (!h) return;
   if (h.custom_id) return startCustom(h.custom_id);
+  if (h.kind === 'weekly') { toast(t('Пройдите {n} любых уроков на этой неделе. Сделано: {d}', { n: h.total, d: h.done }), true); return PROG.next ? lessonSheet(PROG.next) : null; }
   for (let i = h.l_from; i <= h.l_to; i++) if (!PROG.stars[i]) { if (isOpen(i)) return lessonSheet(i); return toast(t('Сначала пройдите урок {n}', { n: lessonAt(i - 1) ? lessonAt(i - 1).title : i - 1 })); }
 }
 function testExercises(x) {
@@ -156,7 +160,7 @@ async function statsPage() {
       <div class="grid2" style="margin:0 0 12px"><div class="stat"><span>${t('Слов выучено')}</span><b>${wordsLearned()}</b></div><div class="stat"><span>${t('XP за 30 дней')}</span><b class="c-xp">${s.month_xp}</b></div><div class="stat"><span>${t('Дней с занятиями')}</span><b class="c-ok">${active}</b></div><div class="stat"><span>${t('Уроков учителя')}</span><b>${s.custom_done}</b></div></div>
       <div class="card" style="margin:0 0 12px"><b>${t('Календарь занятий')}</b><div class="small">${t('последние 18 недель')}</div><div style="display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin-top:10px;overflow-x:auto" class="cal">${cells}</div></div>
       <div class="card" style="margin:0 0 12px"><b>${t('Уроки за 30 дней')}</b>${barsSvg(month, month.map((_, i) => { const d = new Date(end); d.setUTCDate(end.getUTCDate() - 29 + i); return d.toISOString().slice(8, 10); }), 'var(--acc)', 110)}</div>
-      <div class="h" style="margin:18px 0 8px">${t('Сертификаты')}</div>${certs.length ? `<div class="card tight" style="margin:0">${certs.map(c => `<div class="item press" data-cert="${c.id}"><div class="ibox" style="--c:${LCOL[c.id]}">${I('award', 20)}</div><b class="grow">${c.name}</b><span class="chev">${I('right', 18)}</span></div>`).join('')}</div>` : `<div class="sub">${t('Пройдите все 50 уроков уровня, чтобы получить сертификат.')}</div>`}
+      <div class="h" style="margin:18px 0 8px">${t('Сертификаты')}</div>${certs.length ? `<div class="card tight" style="margin:0">${certs.map(c => (u.exams || []).includes(c.id) ? `<div class="item press" data-cert="${c.id}"><div class="ibox" style="--c:${LCOL[c.id]}">${I('award', 20)}</div><b class="grow">${c.name}</b><span class="chev">${I('right', 18)}</span></div>` : `<div class="item press" onclick="levelExam(${c.id})"><div class="ibox" style="--c:var(--warn)">${I('timer', 20)}</div><div class="grow"><b>${c.name}</b><div class="small">${t('Сдайте экзамен уровня, чтобы получить сертификат')}</div></div><span class="badge warn">${t('Экзамен')}</span></div>`).join('')}</div><button class="btn sec mt" onclick="weekSummary()">${I('chart', 18)} ${t('Итоги недели')}</button>` : `<div class="sub">${t('Пройдите все 50 уроков уровня и сдайте экзамен, чтобы получить сертификат.')}</div>`}
       <div class="h" style="margin:18px 0 8px">${t('Похвала учителя')}</div>${s.praises.length ? `<div class="card tight" style="margin:0">${s.praises.map(p => { const k = PRAISE[p.kind] || PRAISE.star; return `<div class="item"><div class="ibox" style="--c:var(--gold)">${I(k[1], 18)}</div><div class="grow"><b>${t(k[0])}</b>${p.note ? `<div class="small">${esc(p.note)}</div>` : ''}</div><span class="small">${p.day}</span></div>`; }).join('')}</div>` : `<div class="sub">${t('Пока нет')}</div>`}`;
     $$('[data-cert]', l).forEach(b => b.onclick = () => certificate(+b.dataset.cert));
   } catch (e) { l.close(); fail(e); }

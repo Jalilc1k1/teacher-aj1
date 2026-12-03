@@ -1,12 +1,15 @@
 // ================= Практика =================
 const PRACT = [
   ['Тренировки', [['cards', 'cards', 'Карточки', 'Слова с переворотом', '#3E8BFF'], ['pairs', 'puzzle', 'Пары', 'Соедините на скорость', '#2FBF71'], ['listen', 'headphones', 'Аудирование', 'Слушайте и выбирайте', '#A77BFF'],
-    ['dict', 'pen', 'Диктант', 'Пишите на слух', '#F5A524'], ['speak', 'mic', 'Говорение', 'Читайте вслух', '#F2545B'], ['read', 'reading', 'Чтение', 'Тексты и вопросы', '#00B8D9'],
-    ['dialog', 'dialog', 'Диалоги', 'Живые ситуации', '#E0558A'], ['verbs', 'verb', 'Неправильные глаголы', '61 глагол', '#F2545B'], ['saved', 'bookmark', 'Мой словарь', 'Сохранённые слова', '#7B6CFF'], ['ielts', 'ielts', 'IELTS', 'Reading, Writing, Speaking', '#14A39A']]],
-  ['Материалы', [['grammar', 'layers', 'Грамматика', '16 тем с тестами', '#3E8BFF'], ['stories', 'book', 'Истории', 'Перевод по нажатию', '#2FBF71'], ['phrases', 'chat', 'Фразы на каждый день', 'Магазин, врач, такси…', '#00B8D9'],
-    ['sounds', 'headphones', 'Произношение', 'Похожие звуки', '#A77BFF'], ['proverbs', 'sparkle', 'Пословицы и цитаты', 'Вставьте слово', '#E9B949'], ['dictionary', 'search', 'Словарь курса', 'Поиск по всем словам', '#7D8A96']]],
-  ['Игры', [['speed', 'timer', 'Скорость 60 сек', 'Сколько успеете?', '#E9B949'], ['hangman', 'pen', 'Виселица', 'Угадайте слово', '#F2545B'], ['crossword', 'layers', 'Кроссворд дня', 'Новый каждый день', '#3E8BFF'],
-    ['anagram', 'puzzle', 'Собери слово', 'Буквы перемешаны', '#F5A524'], ['facts', 'globe', 'Правда или ложь', 'Факты о мире', '#2FBF71']]]
+    ['dict', 'pen', 'Диктант', 'Пишите на слух', '#F5A524'], ['speak', 'mic', 'Говорение', 'Читайте вслух', '#F2545B'], ['voicelab', 'mic', 'Повтори за диктором', 'Запишите себя и сравните', '#E0558A'], ['read', 'reading', 'Чтение', 'Тексты и вопросы', '#00B8D9'],
+    ['dialog', 'dialog', 'Диалоги', 'Живые ситуации', '#E0558A'], ['sim', 'chat', 'Диалог-симулятор', 'Переписка с персонажем', '#7B6CFF'], ['verbs', 'verb', 'Неправильные глаголы', '61 глагол', '#F2545B'], ['saved', 'bookmark', 'Мой словарь', 'Сохранённые слова', '#E9B949'], ['mywords', 'edit', 'Мои слова', 'Добавьте свои слова', '#14A39A'], ['podcast', 'radio', 'Подкаст', 'Слушайте слова в дороге', '#00B8D9']]],
+  ['Курсы и экзамены', [['courses', 'route', 'Мини-курсы', 'Путешествия, работа, IT…', '#14A39A'], ['ieltsz', 'ielts', 'IELTS-зона', 'Speaking, Writing, Reading', '#7B6CFF'], ['cheats', 'file', 'Шпаргалки', 'Времена, артикли, предлоги', '#F5A524']]],
+  ['Материалы', [['grammar', 'layers', 'Грамматика', '40 тем с тестами', '#3E8BFF'], ['stories', 'book', 'Истории', '30 историй с переводом', '#2FBF71'], ['branch', 'compass', 'Выбери свой путь', 'Истории с выбором', '#00B8D9'], ['phrases', 'chat', 'Фразы на каждый день', 'Магазин, врач, такси…', '#E0558A'],
+    ['phrasal', 'verb', 'Фразовые глаголы', '60 глаголов с примерами', '#3E8BFF'], ['idioms', 'sparkle', 'Идиомы', '40 выражений', '#A77BFF'], ['slang', 'chat', 'Современный сленг', 'Как говорят в жизни', '#FF2EA6'], ['false', 'eye', 'Ложные друзья', 'Похожие, но другие', '#F5A524'],
+    ['sounds', 'headphones', 'Произношение', 'Похожие звуки', '#A77BFF'], ['proverbs', 'sparkle', 'Пословицы и цитаты', 'Вставьте слово', '#E9B949'], ['dictionary', 'search', 'Словарь курса', 'С транскрипцией', '#00B8D9']]],
+  ['Игры', [['wordle', 'grid', 'Wordle', 'Слово дня за 6 попыток', '#2FBF71'], ['speed', 'timer', 'Скорость 60 сек', 'Сколько успеете?', '#E9B949'], ['hangman', 'pen', 'Виселица', 'Угадайте слово', '#F2545B'], ['crossword', 'layers', 'Кроссворд дня', 'Новый каждый день', '#3E8BFF'],
+    ['anagram', 'puzzle', 'Собери слово', 'Буквы перемешаны', '#F5A524'], ['facts', 'globe', 'Правда или ложь', 'Факты о мире', '#2FBF71'], ['wsearch', 'search', 'Найди слова', 'Слова в сетке букв', '#00B8D9'], ['memory', 'cards', 'Memory', 'Найдите пары', '#A77BFF'],
+    ['bee', 'sparkle', 'Spelling Bee', 'Слова из 7 букв', '#E9B949'], ['typing', 'keyboard', 'Гонка печати', 'Печатайте быстрее', '#7B6CFF'], ['cats', 'layers', 'Категории', 'Слова на тему за 60 сек', '#E0558A']]]
 ];
 async function practice() {
   if (!S.L) { V(skel(5, 118)); await loadLessons().then(L => S.L = L); }
@@ -25,7 +28,11 @@ async function startPractice(k) {
   H.tap();
   if (!S.X) { try { S.X = await loadExtra(); } catch (e) { return fail(e); } }
   S.curPractice = k;
+  if (!S.X.g6) { try { const C = await loadC6(); S.X.grammar = S.X.grammar.concat(C.grammar2); S.X.stories = S.X.stories.concat(C.stories2); S.X.g6 = 1; } catch (e) {} }
   ({ cards: () => flashcards(shuffleArr(levelWords(S.plv)).slice(0, 15), t('Карточки')), pairs: pairsGame, listen: listenGame, dict: dictGame, read: readList, dialog: dialogList, verbs: verbsPage, speed: () => speedGame(), saved: savedPage, ielts: ieltsPage,
+    voicelab: voiceLab, sim: simList, mywords: myWordsPage, podcast, courses: coursesList, ieltsz: ieltsZone, cheats: cheatsList, branch: branchList,
+    phrasal: () => sectionPage('phrasal'), idioms: () => sectionPage('idioms'), slang: () => sectionPage('slang'), false: () => sectionPage('false'),
+    wordle, wsearch: wordSearch, memory: memoryGame, bee: spellingBee, typing: typingRace, cats: categoriesGame,
     speak: speakingGame, grammar: grammarList, stories: storiesList, phrases: phrasesList, sounds: soundsList, proverbs: proverbsGame, dictionary: dictionaryPage, hangman, crossword, anagram: anagramGame, facts: factsGame })[k]();
 }
 function resultScreen(l, title, sub, again) {
@@ -225,7 +232,7 @@ function speedGame(duel) {
     timer = setInterval(async () => {
       const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)), el = l.querySelector('#tl'); if (el) el.innerHTML = I('timer', 13) + ' ' + left;
       if (left <= 0 && duel) { clearInterval(timer); stopped = true; return duel.onScore(score, l); }
-      if (left <= 0) { clearInterval(timer); stopped = true; try { const r = await U('save_speed', { p_score: score }); setUser(r.user); resultScreen(l, r.record ? t('Новый рекорд!') : t('Время вышло'), t('Ваш счёт: {s} · рекорд: {b}', { s: score, b: r.best }) + (r.record ? '<br>+5 ' + t('кристаллов') : ''), speedGame); } catch (e) { fail(e); } }
+      if (left <= 0) { clearInterval(timer); stopped = true; try { U('tourney_submit', { p_score: score }).catch(() => {}); const r = await U('save_speed', { p_score: score }); setUser(r.user); resultScreen(l, r.record ? t('Новый рекорд!') : t('Время вышло'), t('Ваш счёт: {s} · рекорд: {b}', { s: score, b: r.best }) + (r.record ? '<br>+5 ' + t('кристаллов') : ''), speedGame); } catch (e) { fail(e); } }
     }, 250);
     next();
   };

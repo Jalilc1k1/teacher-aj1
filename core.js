@@ -14,17 +14,18 @@ const app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const S = { user: null, tab: 'learn', tg: {}, L: null, X: null, lv: null };
 const SET = { get sound() { return localStorage.getItem('sound') !== '0'; }, set sound(v) { localStorage.setItem('sound', v ? '1' : '0'); } };
-const plural = (n, a, b, c) => { if (LANG === 'uz') return a; n = Math.abs(n) % 100; const m = n % 10; return n > 10 && n < 20 ? c : m > 1 && m < 5 ? b : m === 1 ? a : c; };
+const plural = (n, a, b, c) => { if (LANG !== 'ru') return a; n = Math.abs(n) % 100; const m = n % 10; return n > 10 && n < 20 ? c : m > 1 && m < 5 ? b : m === 1 ? a : c; };
 const LCOL = ['#7D8A96', '#2FBF71', '#3E8BFF', '#A77BFF', '#F5A524', '#F2545B', '#E9B949', '#14A39A', '#7B6CFF'];
 const LVL_NAMES = ['Starter', 'Beginner', 'Elementary', 'Pre-Intermediate', 'Intermediate', 'Upper-Intermediate', 'Everyday English', 'Advanced'];
 
 // ---------- вибрация, звук, речь ----------
+const VIB = () => localStorage.getItem('vib') !== '0';
 const H = {
-  tap() { try { tg.HapticFeedback.impactOccurred('light'); } catch (e) {} },
-  sel() { try { tg.HapticFeedback.selectionChanged(); } catch (e) {} },
-  ok() { try { tg.HapticFeedback.notificationOccurred('success'); } catch (e) {} },
-  err() { try { tg.HapticFeedback.notificationOccurred('error'); } catch (e) {} },
-  warn() { try { tg.HapticFeedback.notificationOccurred('warning'); } catch (e) {} }
+  tap() { if (!VIB()) return; try { tg.HapticFeedback.impactOccurred('light'); } catch (e) {} },
+  sel() { if (!VIB()) return; try { tg.HapticFeedback.selectionChanged(); } catch (e) {} },
+  ok() { if (!VIB()) return; try { tg.HapticFeedback.notificationOccurred('success'); } catch (e) {} },
+  err() { if (!VIB()) return; try { tg.HapticFeedback.notificationOccurred('error'); } catch (e) {} },
+  warn() { if (!VIB()) return; try { tg.HapticFeedback.notificationOccurred('warning'); } catch (e) {} }
 };
 let ac;
 function sfx(kind) {
@@ -44,13 +45,17 @@ function initTTS() {
     chk(); speechSynthesis.onvoiceschanged = chk; setTimeout(chk, 800);
   } catch (e) {}
 }
+function pickVoice() {
+  const vs = speechSynthesis.getVoices(), gb = localStorage.getItem('ttsAcc') === 'gb', re = gb ? /en[-_]GB/i : /en[-_]US/i;
+  return vs.find(v => re.test(v.lang) && /Google|Samantha|Daniel|Natural|Premium|Serena|Arthur/i.test(v.name)) || vs.find(v => re.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+}
 function speak(text, rate = .92) {
   try {
-    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate;
-    const vs = speechSynthesis.getVoices(); const v = vs.find(v => /en[-_]US/i.test(v.lang) && /Google|Samantha|Natural|Premium/i.test(v.name)) || vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
-    if (v) u.voice = v; speechSynthesis.speak(u);
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = localStorage.getItem('ttsAcc') === 'gb' ? 'en-GB' : 'en-US'; u.rate = rate * (+(localStorage.getItem('ttsRate') || 1));
+    const v = pickVoice(); if (v) u.voice = v; speechSynthesis.speak(u);
   } catch (e) {}
 }
+function applyFont() { const z = +(localStorage.getItem('fs') || 1); app.style.zoom = z === 1 ? '' : z; }
 
 // ---------- кнопка «Назад» Telegram ----------
 const backStack = [];
@@ -62,7 +67,7 @@ try { tg.BackButton.onClick(goBack); } catch (e) {}
 document.addEventListener('keydown', e => { if (e.key === 'Escape') goBack(); });
 
 // ---------- тема ----------
-const THEMES = { dark: '#0A1016', light: '#F2F5F8', neon: '#07060E', sakura: '#FFF6F8', space: '#05071A' };
+const THEMES = { dark: '#0A1016', light: '#F2F5F8', minimal: '#FFFFFF', amoled: '#000000', neon: '#07060E', sakura: '#FFF6F8', space: '#05071A', ocean: '#04121F', forest: '#0B140E', winter: '#0B1424', spring: '#F3FBF4', summer: '#FFF8EC', autumn: '#1A0F08' };
 function applyTheme(th) {
   if (!THEMES[th]) th = 'dark';
   document.documentElement.dataset.theme = th;
@@ -136,7 +141,7 @@ const stars = (n, size = 13) => `<span class="stars">${[1, 2, 3].map(i => `<span
 
 // ================= Запуск =================
 async function boot() {
-  initTTS();
+  initTTS(); applyFont();
   setLang(localStorage.getItem('lang') || 'ru');
   applyTheme(localStorage.getItem('theme') || 'dark');
   if (!tgId()) { await loadAdminKey(); return register(); }
@@ -150,6 +155,7 @@ async function boot() {
   loadLessons().then(L => S.L = L).catch(() => {});
   loadExtra().then(X => S.X = X).catch(() => {});
   S.user ? shell() : register();
+  setTimeout(queueFlush, 3000);
 }
 
 function register() {
@@ -157,7 +163,7 @@ function register() {
   let ref = ''; try { const sp = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param; if (sp && /^ref_/.test(sp)) ref = sp.slice(4); } catch (e) {}
   app.innerHTML = `<main class="view" style="padding:calc(40px + env(safe-area-inset-top)) 20px 40px">
     <div class="row" style="justify-content:space-between"><div class="bigic" style="width:60px;height:60px;border-radius:18px">${I('ielts', 30)}</div>
-      <div class="seg" style="margin:0;width:120px"><button class="${LANG === 'ru' ? 'on' : ''}" data-l="ru">RU</button><button class="${LANG === 'uz' ? 'on' : ''}" data-l="uz">UZ</button></div></div>
+      <div class="seg" style="margin:0;width:156px"><button class="${LANG === 'ru' ? 'on' : ''}" data-l="ru">RU</button><button class="${LANG === 'uz' ? 'on' : ''}" data-l="uz">UZ</button><button class="${LANG === 'en' ? 'on' : ''}" data-l="en">EN</button></div></div>
     <h1 class="h1" style="margin-top:22px;font-size:28px">${t('Английский — по шагам')}</h1>
     <div class="sub" style="margin-top:8px;font-size:15px">${t('400 уроков от Starter до Advanced, практика, игры, группа и учитель.')}</div>
     <label>${t('Ник (латиницей)')}</label><input id="rn" value="${esc(tu.username || '')}" placeholder="ali_2025" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="20">
@@ -177,7 +183,7 @@ function register() {
       const r = await U('register_ref', { p_nick: n, p_first: $('#rf').value, p_last: $('#rl').value, p_ref: $('#rr').value });
       S.user = r.user;
       if (LANG !== 'ru') { const p = await U('set_pref', { p_key: 'lang', p_val: LANG }); S.user = p.user; }
-      H.ok(); shell(); if (r.ref) setTimeout(() => toast(t('Бонус за приглашение: +50 кристаллов'), true), 600);
+      H.ok(); shell(); setTimeout(() => onboard(), 700); if (r.ref) setTimeout(() => toast(t('Бонус за приглашение: +50 кристаллов'), true), 600);
     } catch (e) { $('#er').textContent = e.message; if (!IN_TG) localStorage.removeItem('devUser'); b.disabled = false; H.err(); }
   };
   $('#go').onclick = go; $('#rr').onkeydown = e => { if (e.key === 'Enter') go(); };
@@ -208,7 +214,7 @@ function go(tab, force) {
   if (S.tab === tab && !force) { main.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (onLeave) { onLeave(); onLeave = null; }
   if (!force) scrollMem[S.tab] = main.scrollTop;
-  S.tab = tab; H.sel();
+  S.tab = tab; H.sel(); if (tab !== 'learn') $('#efx')?.remove();
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   ({ learn, practice, group: groupTab, rank, me, teach })[tab]();
 }
@@ -218,6 +224,6 @@ async function refreshMe() { try { const r = await U('me'); setUser(r.user); } c
 async function setPref(key, val) {
   const r = await U('set_pref', { p_key: key, p_val: String(val) }); setUser(r.user);
   if (key === 'theme') { applyTheme(val); localStorage.setItem('theme', val); }
-  if (key === 'lang') { setLang(val); localStorage.setItem('lang', val); renderNav(); }
+  if (key === 'lang') { setLang(val); localStorage.setItem('lang', val); S.L = null; S.X = null; _extra = null; PROG = null; renderNav(); }
   return r.user;
 }

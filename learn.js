@@ -20,7 +20,7 @@ async function learn() {
     await loadProgress();
     if (S.lv === null) S.lv = lvOf(PROG.next || 400);
     if (S.tab === 'learn') drawLearn(!!$('#lvls'));
-    Promise.all([U('event_get').catch(() => null), U('announcement_get').catch(() => null)]).then(([ev, an]) => { S.ev = ev; S.ann = an; if (S.tab === 'learn') { drawExtras(); maybeAnnounce(); } });
+    Promise.all([Promise.resolve(null), U('announcement_get').catch(() => null)]).then(([ev, an]) => { S.ev = ev; S.ann = an; if (S.tab === 'learn') { drawExtras(); maybeAnnounce(); } });
   } catch (e) { if (!PROG) V(`<div class="center" style="padding:60px 20px"><b>${esc(e.message)}</b><button class="btn sm" onclick="learn()">${t('Повторить')}</button></div>`); }
 }
 function drawLearn(keep) {
@@ -66,7 +66,7 @@ function drawExtras() {
       <div class="small" style="margin-top:8px">${t('Награда: 300 кристаллов и рамка «Снежная»')}</div>${ev.claimed ? `<div class="badge ok mt">${I('check', 13)} ${t('Награда получена')}</div>` : ev.progress >= ev.goal ? `<button class="btn mt" onclick="claimEvent()">${t('Забрать награду')}</button>` : ''}</div>`;
     else if (ev.days_to_start > 0 && ev.days_to_start <= 14) h += `<div class="card"><div class="row"><div class="ibox" style="--c:#7FC8FF">${I('snow', 22)}</div><div class="grow"><b>${t('Зимний марафон')}</b><div class="small">${t('Начнётся {d}. Награда: 300 кристаллов и рамка «Снежная»', { d: ev.start })}</div></div></div></div>`;
   }
-  el.innerHTML = h;
+  el.innerHTML = h + '<div id="evx"></div>'; drawEvx();
 }
 function maybeAnnounce() {
   const a = S.ann; if (!a || !a.id || S.user.role === 'teacher' || S.annShown || localStorage.getItem('annSeen') == a.id) return;
@@ -120,7 +120,7 @@ function runPlayer(cfg) {
 async function startLesson(id) {
   try { await U('check_start', { p_lesson: id }); }
   catch (e) { if (e.code === 'no_hearts') noHearts(); else fail(e); return; }
-  runPlayer({ mode: 'lesson', id, exercises: lessonAt(id).exercises, hearts: true, requeue: true });
+  runPlayer({ mode: 'lesson', id, exercises: enrichLesson(lessonAt(id)), hearts: true, requeue: true });
 }
 function noHearts() {
   const u = S.user, mins = Math.ceil((u.next_heart_in || 0) / 60000) || 30;
@@ -137,6 +137,7 @@ function renderEx() {
   let b = `<div class="small" style="text-transform:uppercase;letter-spacing:.6px;font-weight:800">${t(e.p)}</div>`;
   if (P.combo >= 3 && P.mode !== 'test') b += `<div class="badge warn" style="margin-top:8px">${IF('flame', 12)} ${t('{n} подряд', { n: P.combo })}</div>`;
   if (e.t === 'mcq') {
+    if (e.img) b += `<img src="${e.img}" class="qimg">`; if (e.audio) b += `<button class="btn sec sm" id="qa" style="margin-top:8px">${I('play', 16)} ${t('Прослушать')}</button>`;
     b += `<div class="row" style="margin:10px 0 18px">${eng ? `<button class="play sm" id="sp">${I('volume', 22)}</button>` : ''}<div class="q grow" style="margin:0">${esc(e.q)}</div></div>` + (e.hint ? `<div class="sub" style="margin:-6px 0 16px">${esc(e.hint)}</div>` : '') +
       e.opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${i + 1}</span><span>${esc(o)}</span></button>`).join('');
   } else if (e.t === 'listen') {
@@ -149,14 +150,25 @@ function renderEx() {
     const left = e.pairs.map((p, i) => ({ i, s: p[0] })), rt = shuffleArr(e.pairs.map((p, i) => ({ i, s: p[1] })));
     P.mL = null; P.mR = null;
     b += `<div class="mgrid" style="margin-top:16px">${left.map((x, k) => `<button class="opt" data-ml="${x.i}">${esc(x.s)}</button><button class="opt" data-mr="${rt[k].i}">${esc(rt[k].s)}</button>`).join('')}</div>`;
+  } else if (e.t === 'fix') {
+    b += `<div class="sub" style="margin:10px 0 4px">${t('Нажмите на слово с ошибкой')}</div><div class="bank" style="justify-content:flex-start;margin-top:12px">${e.words.map((w, i) => `<button class="chip" data-fx="${i}">${esc(w)}</button>`).join('')}</div>`;
+  } else if (e.t === 'trans') {
+    b += `<div class="q">${esc(e.q)}</div><textarea id="ti" rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${t('Перевод на английский')}"></textarea>`;
+  } else if (e.t === 'speak') {
+    b += `<div class="q">${esc(e.q)}</div><div class="sub">${esc(e.ru || '')}</div><div class="center" style="padding:18px 0 6px"><button class="play" id="mic" style="width:80px;height:80px;border-radius:50%">${I('mic', 34)}</button><div class="small" id="mst">${t('Нажмите и говорите')}</div>${TTS ? `<button class="small c-acc" id="sp">${I('volume', 14)} ${t('Послушать образец')}</button>` : ''}</div>`;
   } else {
     b += `<div class="q">${esc(e.q)}</div><div class="ans" id="ans"></div><div class="bank">${e.words.map((w, i) => `<button class="chip" data-w="${i}">${esc(w)}</button>`).join('')}</div>`;
   }
   L.body.innerHTML = b; L.body.scrollTop = 0;
   let ft = L.querySelector('.lfoot'); if (!ft) { ft = document.createElement('div'); L.appendChild(ft); }
   ft.className = 'lfoot'; ft.innerHTML = e.t === 'match' ? `<div class="sub" style="text-align:center">${t('Нажмите на слово и его перевод')}</div>` : `<button class="btn" id="chk" disabled>${t('Проверить')}</button>`;
+  if (e.t === 'speak') ft.innerHTML = `<button class="btn sec" id="skp">${t('Не могу говорить сейчас')}</button>`;
   const chk = ft.querySelector('#chk'); if (chk) chk.onclick = check;
-  const sp = L.querySelector('#sp'); if (sp) { sp.onclick = () => { H.tap(); speak(e.say); }; setTimeout(() => speak(e.say), 300); }
+  const skp = ft.querySelector('#skp'); if (skp) skp.onclick = () => { if (P.st !== 'ask') return; P.q.shift(); P.done++; P.total = Math.max(P.done, P.total); nextEx(); };
+  const mic = L.querySelector('#mic'); if (mic) mic.onclick = () => speakEx(L, e);
+  const qa = L.querySelector('#qa'); if (qa) qa.onclick = () => new Audio(e.audio).play().catch(() => {});
+  $$('[data-fx]', L).forEach(x => x.onclick = () => { if (P.st !== 'ask') return; H.sel(); P.sel = +x.dataset.fx; $$('[data-fx]', L).forEach(y => y.classList.toggle('sel', y === x)); chk.disabled = false; });
+  const sp = L.querySelector('#sp'); if (sp) { sp.onclick = () => { H.tap(); speak(e.say); }; if (e.t !== 'speak') setTimeout(() => speak(e.say), 300); }
   const sl = L.querySelector('#slow'); if (sl) sl.onclick = () => speak(e.say, .6);
   $$('.opt[data-i]', L).forEach(x => x.onclick = () => pick(+x.dataset.i));
   $$('[data-w]', L).forEach(x => x.onclick = () => tok(+x.dataset.w));
@@ -205,6 +217,13 @@ async function check() {
     ok = v === a;
     const tol = e.t === 'dict' ? Math.max(1, Math.floor(a.length / 18)) : a.length >= 5 ? 1 : 0;
     if (!ok && tol && lev(v, a) <= tol) { ok = true; note = t('Почти! Правильно: {a}', { a: e.a }); }
+  } else if (e.t === 'fix') {
+    ok = P.sel === e.bad; right = e.words.map((w, i) => i === e.bad ? e.fix : w).join(' ');
+    $$('[data-fx]', P.l).forEach((b, j) => { b.classList.remove('sel'); if (j === e.bad) b.classList.add('okk'); else if (j === P.sel) b.classList.add('badd'); });
+  } else if (e.t === 'trans') {
+    const ti = P.l.querySelector('#ti'), v = norm(ti.value), a = norm(e.a); right = e.a; ti.disabled = true;
+    ok = v === a; if (!ok && lev(v, a) <= Math.max(2, Math.floor(a.length / 12))) { ok = true; note = t('Почти! Правильно: {a}', { a: e.a }); }
+  } else if (e.t === 'speak') { right = e.q; ok = P.sel >= .7; note = Math.round(P.sel * 100) + '%';
   } else { right = e.a.join(' '); ok = norm(P.picked.map(i => e.words[i]).join(' ')) === norm(right); }
   P.cfg.onAnswer && P.cfg.onAnswer(e, ok);
   if (ok) { sfx('ok'); H.ok(); P.q.shift(); P.done++; P.combo++; }
@@ -218,7 +237,7 @@ async function check() {
     }
     if (P.cfg.hearts && S.user.role !== 'teacher') { S.user.hearts = Math.max(0, S.user.hearts - 1); U('heart_lost').then(r => setUser(r.user)).catch(() => {}); }
   }
-  if (e.say && (e.t !== 'listen' || ok)) setTimeout(() => speak(e.say), 150);
+  if (e.say && e.t !== 'speak' && (e.t !== 'listen' || ok)) setTimeout(() => speak(e.say), 150);
   showFoot(ok, ok ? (note || (e.t !== 'mcq' || e.hint ? esc(e.say || '') + (e.hint && e.t === 'dict' ? `<div class="sub">${esc(e.hint)}</div>` : '') : '')) : `${t('Правильно')}: <b>${esc(right)}</b>${e.hint ? `<div class="sub">${esc(e.hint)}</div>` : ''}`);
 }
 function showFoot(ok, sub) {
@@ -253,7 +272,7 @@ async function finish() {
     ft.innerHTML = `<button class="btn" id="cn">${t('Готово')}</button>`; ft.querySelector('#cn').onclick = end; setBack(L, end);
     try { tg.disableClosingConfirmation(); } catch (e) {} return;
   }
-  setUser(r.user); sfx('win'); H.ok(); if (r.stars === 3) confetti();
+  setUser(r.user); sfx('win'); H.ok(); if (r.stars === 3) confetti(); try { afterLesson(P.id, P.mode); } catch (e) {}
   if (P.mode === 'lesson' && PROG) { PROG.stars[P.id] = Math.max(PROG.stars[P.id] || 0, r.stars); recalcNext(); }
   const acc = Math.round(total / (total + mistakes) * 100), u = r.user;
   L.body.innerHTML = `<div class="center" style="min-height:100%"><div class="bigic pop" style="--c:var(--gold);width:96px;height:96px;border-radius:30px">${I('award', 52, 1.6)}</div>
