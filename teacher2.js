@@ -3,7 +3,7 @@ let TCL = 'quiz';
 async function teach() {
   if (!adminKey()) return V(`<div class="center" style="padding:80px 20px"><div class="bigic">${I('shield', 34)}</div><b>${t('Нужен пароль учителя')}</b><button class="btn" style="max-width:260px" onclick="teacherLogin()">${t('Ввести пароль')}</button></div>`);
   if (!S.L) await loadLessons().then(L => S.L = L);
-  if (typeof qrcode === 'undefined' && !$('#qrjs')) { const sc = document.createElement('script'); sc.id = 'qrjs'; sc.src = 'qr.js?v=6'; document.head.appendChild(sc); }
+  if (typeof qrcode === 'undefined' && !$('#qrjs')) { const sc = document.createElement('script'); sc.id = 'qrjs'; sc.src = 'qr.js?v=7'; document.head.appendChild(sc); }
   if (!S.who) { try { S.who = await A('admin_whoami'); } catch (e) { if (/пароль|parol/i.test(e.message)) { saveAdminKey(''); toast(t('Пароль учителя изменился, войдите снова')); return teach(); } S.who = { main: true, name: '' }; } }
   const tabs = [['over', 'chart', 'Обзор'], ['users', 'users', 'Ученики'], ['groups', 'layers', 'Группы'], ['cls', 'qr', 'Класс'], ['lessons', 'book', 'Уроки'], ['hw', 'file', 'Задания'], ['dm', 'mail', 'Сообщения']];
   if (S.who.main) tabs.push(['staff', 'shield', 'Учителя']);
