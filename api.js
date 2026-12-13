@@ -15,7 +15,7 @@ async function rpc(fn, args, noQueue) {
   const j = await r.json().catch(() => ({}));
   if (!r.ok) {
     const m = j.message || j.error || 'Ошибка';
-    const nice = m === 'not_registered' ? 'Сначала зарегистрируйтесь' : /Could not find the function|schema cache/i.test(m) ? 'Обновите базу данных: запустите update-v7.sql в Supabase' : m;
+    const nice = m === 'not_registered' ? 'Сначала зарегистрируйтесь' : /Could not find the function|schema cache/i.test(m) ? 'Обновите базу данных: запустите update-v8.sql в Supabase' : m;
     throw Object.assign(new Error(t(nice)), { code: m, status: r.status });
   }
   return j;
@@ -25,7 +25,7 @@ const U = (fn, args) => rpc(fn, Object.assign({ p_tg: tgId() }, args || {}));
 const A = (fn, args) => rpc(fn, Object.assign({ p_key: adminKey() }, args || {}));
 
 // уроки и доп. материалы (загружаются один раз)
-const JV = 7;
+const JV = 8;
 // JSON с запасной копией в кэше (работает при плохом интернете)
 async function getJSON(url) {
   try { const r = await fetch(url); if (!r.ok) throw 0; try { const c = await caches.open('taj7'); c.put(url, r.clone()); } catch (e) {} return await r.json(); }

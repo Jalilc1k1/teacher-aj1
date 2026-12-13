@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0A1016">
 <meta name="format-detection" content="telephone=no">
 <title>Teacher AJ</title>
-<script src="https://telegram.org/js/telegram-web-app.js?v=71"></script>
+<script src="https://telegram.org/js/telegram-web-app.js?v=82"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -361,34 +361,62 @@ html[data-hc="1"]{--tx2:var(--tx)!important;--line:color-mix(in srgb,var(--tx) 3
 .qrfull{position:fixed;inset:0;z-index:99;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.qrfull svg{width:100%;height:auto}
 .pbars{display:flex;gap:6px;align-items:flex-end;height:130px;margin-top:10px}.pbars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}.pbars i{display:block;width:100%;max-width:34px;border-radius:8px}
 .c-warn{color:var(--warn)}
+
+/* v8 */
+.eir{display:block;overflow:visible}.eirsay{display:flex;gap:10px;align-items:flex-end}.eirpic{flex:none}.eirbub{background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:10px 12px;color:var(--tx);font-size:14.5px;line-height:1.45}.eirbub b{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+.c-bad{color:var(--bad)}
+.tw{cursor:pointer;border-radius:4px;transition:background .15s}.tw.on{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vcell{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--tx)}.vcell .e{font-size:34px;line-height:1.1}.vcell.on{border-color:var(--acc)}
+.rooms{display:flex;gap:6px;justify-content:center}.rooms i{width:22px;height:6px;border-radius:3px;background:var(--line)}.rooms i.d{background:var(--ok)}.rooms i.c{background:var(--acc)}
+.ldcur{font-size:38px;font-weight:900;letter-spacing:6px;text-align:center;min-height:56px;margin:14px 0 6px}
+.ldrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.ldl{width:44px;height:52px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:22px;font-weight:800;color:var(--tx)}.ldl:active{transform:scale(.94)}
+.shadowbars{display:flex;gap:6px;align-items:flex-end;height:120px;margin-top:10px}.shadowbars>div{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;position:relative;padding-bottom:18px}.shadowbars span{position:absolute;bottom:0}.shadowbars i{display:block;width:40%;border-radius:5px}.shadowbars i.sh{background:var(--line)}.shadowbars i.me{background:var(--acc)}
+.hmap{display:grid;grid-template-columns:28px repeat(7,1fr);gap:3px;align-items:center}.hmap i{display:block;height:14px;border-radius:3px}
+.rstars{display:flex;gap:6px;justify-content:center}.rstars button{font-size:34px;color:var(--line);line-height:1}.rstars button.on{color:var(--gold)}
+.slides{position:fixed;inset:0;z-index:120;background:#0E1A2B;color:#fff;display:flex;flex-direction:column}.slides .sx{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;color:#fff;opacity:.7}.slides .sbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.slides .sword{font-size:clamp(48px,12vw,140px);font-weight:900;line-height:1.05}.slides .stitle{font-size:clamp(36px,8vw,90px);font-weight:900}.slides .ssub{font-size:clamp(22px,4vw,48px);opacity:.75;margin-top:16px}
+.slides .snav{display:flex;align-items:center;justify-content:center;gap:22px;padding:16px 16px calc(18px + env(safe-area-inset-bottom));opacity:.85}.slides .snav button{color:#fff}
+.stat.on{border-color:var(--acc)}
 </style>
 </head>
 <body>
 <div id="app"><div class="center" style="height:100%"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#3E8BFF" stroke-width="1.6" stroke-linecap="round" class="spin"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><b style="font-size:18px">Teacher AJ</b></div></div>
-<script src="config.js?v=71"></script>
-<script src="icons.js?v=71"></script>
-<script src="i18n.js?v=71"></script>
-<script src="api.js?v=71"></script>
-<script src="core.js?v=71"></script>
-<script src="learn.js?v=71"></script>
-<script src="progress.js?v=71"></script>
-<script src="games.js?v=71"></script>
-<script src="practice.js?v=71"></script>
-<script src="social.js?v=71"></script>
-<script src="teacher.js?v=71"></script>
-<script src="en.js?v=71"></script>
-<script src="events.js?v=71"></script>
-<script src="study.js?v=71"></script>
-<script src="games2.js?v=71"></script>
-<script src="social2.js?v=71"></script>
-<script src="teacher2.js?v=71"></script>
-<script src="ai.js?v=71"></script>
-<script src="learn7.js?v=71"></script>
-<script src="games3.js?v=71"></script>
-<script src="social3.js?v=71"></script>
-<script src="teacher3.js?v=71"></script>
-<script src="class7.js?v=71"></script>
-<script src="i18n7.js?v=71"></script>
+<script src="config.js?v=82"></script>
+<script src="icons.js?v=82"></script>
+<script src="i18n.js?v=82"></script>
+<script src="qr.js?v=82"></script>
+<script src="api.js?v=82"></script>
+<script src="core.js?v=82"></script>
+<script src="learn.js?v=82"></script>
+<script src="progress.js?v=82"></script>
+<script src="games.js?v=82"></script>
+<script src="practice.js?v=82"></script>
+<script src="social.js?v=82"></script>
+<script src="teacher.js?v=82"></script>
+<script src="en.js?v=82"></script>
+<script src="events.js?v=82"></script>
+<script src="study.js?v=82"></script>
+<script src="games2.js?v=82"></script>
+<script src="social2.js?v=82"></script>
+<script src="teacher2.js?v=82"></script>
+<script src="ai.js?v=82"></script>
+<script src="learn7.js?v=82"></script>
+<script src="games3.js?v=82"></script>
+<script src="social3.js?v=82"></script>
+<script src="teacher3.js?v=82"></script>
+<script src="class7.js?v=82"></script>
+<script src="i18n7.js?v=82"></script>
+<script src="learn8.js?v=82"></script>
+<script src="group8.js?v=82"></script>
+<script src="games8.js?v=82"></script>
+<script src="social8.js?v=82"></script>
+<script src="teacher8.js?v=82"></script>
+<script src="hooks8.js?v=82"></script>
+<script src="save8.js?v=82"></script>
+<script src="tg8.js?v=82"></script>
+<script src="i18n8.js?v=82"></script>
+<script src="eir8.js?v=82"></script>
+<script src="eirart.js?v=82"></script>
 <script>boot();</script>
 </body>
 </html>

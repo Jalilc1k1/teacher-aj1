@@ -269,7 +269,7 @@ function openShop() {
     const u = S.user, it = (ic, col, k, n, d, p) => `<div class="item"><div class="ibox" style="--c:${col}">${ic}</div><div class="grow"><b>${t(n)}</b><div class="small">${d}</div></div><button class="btn sm press" data-b="${k}">${I('gem', 14)} ${p}</button></div>`;
     const nx = u.role === 'teacher' ? t('У учителя жизни бесконечные') : u.hearts >= 5 ? t('Жизни полные') : t('+1 жизнь через {m} мин', { m: Math.ceil(u.next_heart_in / 60000) });
     l.body.innerHTML = `<div class="card accent row" style="margin:0 0 12px"><div class="grow"><div class="small" style="color:inherit;opacity:.8">${t('Ваши кристаллы')}</div><div style="font-size:30px;font-weight:800" class="row">${I('gem', 26)} ${u.gems}</div></div><div style="text-align:right"><div class="row c-heart" style="justify-content:flex-end;gap:4px">${IF('heart', 16)} <b style="color:var(--tx)">${hearts()}/5</b></div><div class="small">${nx}</div></div></div>
-      <div class="grid2" style="margin:0 0 4px"><button class="tile press" id="wh" ${u.spin_ready ? '' : 'style="opacity:.5"'}><div class="ibox" style="--c:var(--gold)">${I('wheel', 22)}</div><div><b>${t('Колесо удачи')}</b><div class="small">${u.spin_ready ? t('Доступно') : t('Завтра снова')}</div></div></button>
+      <div class="grid2" style="margin:0 0 4px"><button class="tile press" id="wh"><div class="ibox" style="--c:var(--gold)">${I('flag', 22)}</div><div><b>${t('Обещание недели')}</b><div class="small">${t('Выполните — получите кристаллы')}</div></div></button>
         <button class="tile press" id="cb" ${u.chests ? '' : 'style="opacity:.5"'}><div class="ibox" style="--c:var(--acc2)">${I('box', 22)}</div><div><b>${t('Сундуки')}: ${u.chests}</b><div class="small">${t('За каждый новый урок')}</div></div></button></div>
       <div class="h" style="margin:18px 2px 8px">${t('Бонусы')}</div><div class="card tight" style="margin:0">
         ${it(IF('heart', 20), 'var(--bad)', 'heart', 'Одна жизнь', t('+1 жизнь'), 10)}${it(IF('heart', 20), 'var(--bad)', 'hearts_full', 'Все жизни', t('Сразу 5 жизней'), 40)}
@@ -277,9 +277,9 @@ function openShop() {
       <div class="h" style="margin:18px 2px 8px">${t('Оформление')}</div><div class="card tight" style="margin:0">
         <div class="item press" id="th"><div class="ibox" style="--c:#A77BFF">${I('palette', 20)}</div><div class="grow"><b>${t('Темы')}</b><div class="small">${t('Неон, Сакура, Космос')}</div></div><span class="chev">${I('right', 18)}</span></div>
         <div class="item press" id="fr"><div class="ibox" style="--c:var(--gold)">${I('frame', 20)}</div><div class="grow"><b>${t('Рамки и цвета аватара')}</b><div class="small">${t('Золото, Неон, Сакура, Огонь')}</div></div><span class="chev">${I('right', 18)}</span></div></div>
-      <div class="small" style="margin:16px 4px">${t('Кристаллы даются за новые уроки, сундуки, колесо удачи, рекорды и приглашения друзей.')}</div>`;
+      <div class="small" style="margin:16px 4px">${t('Кристаллы даются за новые уроки, сундуки, обещание недели, рекорды и приглашения друзей.')}</div>`;
     $$('[data-b]', l).forEach(b => b.onclick = async () => { b.disabled = true; try { const r = await U('buy', { p_item: b.dataset.b }); setUser(r.user); toast(t('Куплено'), true); draw(); } catch (e) { fail(e); b.disabled = false; } });
-    l.querySelector('#wh').onclick = () => u.spin_ready ? openWheel() : toast(t('Колесо уже крутили сегодня'));
+    l.querySelector('#wh').onclick = () => promisePage();
     l.querySelector('#cb').onclick = () => u.chests ? openChest(draw) : toast(t('Пройдите новый урок, чтобы получить сундук'));
     l.querySelector('#th').onclick = themeSheet; l.querySelector('#fr').onclick = customize;
   };

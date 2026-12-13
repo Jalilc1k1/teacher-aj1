@@ -91,7 +91,7 @@ function aiChat(kind, sc) {
     if (m.r === 'u') return `<div class="sbub me">${esc(m.t)}</div>`;
     let body = m.t, fix = '';
     if (talk) { const k = body.indexOf('✎'); if (k >= 0) { fix = body.slice(k + 1).trim(); body = body.slice(0, k).trim(); } }
-    return `<div class="sbub"><div class="nm">${talk ? esc(sc.who || 'AI') : 'AJ · AI'}</div>${mdLite(body)}${talk ? ` <button class="c-acc" data-say="${i}">${I('volume', 14)}</button>` : ''}${fix ? `<div class="aifix">${I('edit', 13)} ${esc(fix)}</div>` : ''}</div>`;
+    return `<div class="sbub"><div class="nm">${talk ? esc(sc.who || 'AI') : 'Air'}</div>${mdLite(body)}${talk ? ` <button class="c-acc" data-say="${i}">${I('volume', 14)}</button>` : ''}${fix ? `<div class="aifix">${I('edit', 13)} ${esc(fix)}</div>` : ''}</div>`;
   };
   const draw = () => {
     l.body.innerHTML = `${talk ? `<div class="small" style="text-align:center;margin:4px 0 10px">${t('Ролевая игра. Отвечайте по-английски — ИИ поправит ошибки (✎).')}</div>` : log.length ? '' : `<div class="center" style="padding:30px 10px 10px"><div class="bigic">${I('sparkle', 34)}</div><b>${t('Спросите что угодно об английском')}</b><div class="sub">${t('Правила, слова, перевод фраз, советы по учёбе.')}</div></div>`}
